@@ -1,0 +1,565 @@
+:root {
+  --bg: #020617;
+  --card: #0f172a;
+  --text: #e5e7eb;
+  --accent: #38bdf8;
+}
+
+.light {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #020617;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.4s;
+}
+
+/* == HEADER === */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+  background: rgba(0,0,0,0.4);
+  padding: 15px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  color: var(--accent);
+}
+
+nav a {
+  color: var(--text);
+  margin-left: 20px;
+  text-decoration: none;
+  position: relative;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  left: 0;
+  bottom: -4px;
+  transition: 0.3s;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+.toggle {
+  cursor: pointer;
+  margin-left: 20px;
+}
+
+/* == HERO ==*/
+ .hero {
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero h2 {
+  font-size: 48px;
+  animation: fadeUp 1s ease forwards;
+}
+
+.hero span {
+  color: var(--accent);
+}
+
+.hero p {
+  margin-top: 10px;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+  animation-delay: 0.3s;
+} 
+
+ @keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-60px); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+} 
+
+/* === ABOUT == */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 50px;
+}
+
+.about img {
+  width: 100%;
+  border-radius: 50%;
+  border: 10px rgb(17, 17, 14);
+  transition: 0.4s;
+box-shadow: 0 0 2px cyan,
+  0 0 20px cyan, 0 0 40px cyan, 0 0 50px cyan, 0 0 100px cyan;
+}
+
+.about img:hover {
+  transform: scale(1.05);
+}
+
+/* Styling for Skills Start */
+.skills{
+ display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px;
+}
+
+.skill{
+  width: 160px;
+  height: 160px;
+  position: relative;
+
+}
+
+.outer{
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  box-shadow: 6px 6px 10px -1px rgba(0,0,0,0.15),
+              -6px -6px 10px -1px rgba(255, 255, 255, 0.7);
+  padding: 20px;
+  
+}
+
+.inner{
+  height: 120px;
+  width: 120px;
+  border-radius: 50%;
+  box-shadow: inset 4px 4px 6px -1px rgba(0,0,0,0.2),
+              inset -4px -4px 6px -1px rgba(255, 255, 255, 0.7),
+              -0.5px -0.5px 0px rgba(255, 255, 255, 1),
+              0.5px 0.5px 0px rgba(0,0,0,0.15),
+              0px 12px 10px -10px rgba(0,0,0,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+}
+
+/* Animation for HTML */
+#html{
+  fill:none;
+  stroke-width: 20px;
+  stroke: url(#GradientColor);
+  stroke-dasharray: 472;
+  stroke-dashoffset:472;
+  animation: anim 2s linear forwards;
+}
+
+svg{
+ position: absolute;
+ top:0;
+ left: 0;
+}
+
+@keyframes anim{
+  100%{
+    stroke-dashoffset: 100;
+  }
+}
+
+/* Animation for CSS */
+#css{
+  fill:none;
+  stroke-width: 20px;
+  stroke: url(#GradientColor);
+  stroke-dasharray: 472;
+  stroke-dashoffset:472;
+  animation: anim1 2s linear forwards;
+}
+
+svg{
+ position: absolute;
+ top:0;
+ left: 0;
+}
+
+@keyframes anim1{
+  100%{
+    stroke-dashoffset: 100;
+  }
+}
+
+/* Animation for JavaScript */
+#js{
+  fill:none;
+  stroke-width: 20px;
+  stroke: url(#GradientColor);
+  stroke-dasharray: 472;
+  stroke-dashoffset:472;
+  animation: anim2 2s linear forwards;
+}
+
+svg{
+ position: absolute;
+ top:0;
+ left: 0;
+}
+
+@keyframes anim2{
+  100%{
+    stroke-dashoffset: 120;
+  }
+}
+
+/* Animation for Bootstrap */
+#bootstrap{
+  fill:none;
+  stroke-width: 20px;
+  stroke: url(#GradientColor);
+  stroke-dasharray: 472;
+  stroke-dashoffset:472;
+  animation: anim 2s linear forwards;
+}
+
+svg{
+ position: absolute;
+ top:0;
+ left: 0;
+}
+
+@keyframes anim{
+  100%{
+    stroke-dashoffset: 100;
+  }
+}
+
+/* Animation for React */
+#react{
+  fill:none;
+  stroke-width: 20px;
+  stroke: url(#GradientColor);
+  stroke-dasharray: 472;
+  stroke-dashoffset:472;
+  animation: anim3 2s linear forwards;
+}
+
+svg{
+ position: absolute;
+ top:0;
+ left: 0;
+}
+
+@keyframes anim3{
+  100%{
+    stroke-dashoffset: 200;
+  }
+}
+
+/* Animation for Java */
+#java{
+  fill:none;
+  stroke-width: 20px;
+  stroke: url(#GradientColor);
+  stroke-dasharray: 472;
+  stroke-dashoffset:472;
+  animation: animjava 2s linear forwards;
+}
+
+svg{
+ position: absolute;
+ top:0;
+ left: 0;
+}
+
+@keyframes animjava{
+  100%{
+    stroke-dashoffset: 180;
+  }
+}
+
+/* Animation for MySQL */
+#sql{
+  fill:none;
+  stroke-width: 20px;
+  stroke: url(#GradientColor);
+  stroke-dasharray: 472;
+  stroke-dashoffset:472;
+  animation: anim6 2s linear forwards;
+}
+
+svg{
+ position: absolute;
+ top:0;
+ left: 0;
+}
+
+@keyframes anim6{
+  100%{
+    stroke-dashoffset: 120;
+  }
+}
+
+/* Animation for DSA */
+#dsa{
+  fill:none;
+  stroke-width: 20px;
+  stroke: url(#GradientColor);
+  stroke-dasharray: 472;
+  stroke-dashoffset:472;
+  animation: anim7 2s linear forwards;
+}
+
+svg{
+ position: absolute;
+ top:0;
+ left: 0;
+}
+
+@keyframes anim7{
+  100%{
+    stroke-dashoffset: 250;
+  }
+}
+/* Styling for Skills End */
+
+
+/* == SECTIONS == */
+section {
+  padding: 90px 40px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+section h3 {
+  font-size: 32px;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* == GALLERY == */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 60px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.card img {
+  width: 100%;
+  transition: 0.4s;
+}
+
+.card:hover img {
+  transform: scale(1.1);
+}
+
+.card::after {
+  content: "View";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: 0.3s;
+  font-size: 20px;
+}
+
+.card:hover::after {
+  opacity: 1;
+}
+
+/* === CONTACT == */
+.contact {
+  text-align: center;
+}
+
+#contact-grid{
+ display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 60px;
+  padding: 30px;
+
+}
+
+.contact-text h2{
+  font-size: 90px;
+  line-height: 1;
+  text-align: center;
+}
+
+.contact-text h2 span{
+  color: #0ef;
+}
+
+.contact-text h4{
+ margin: 15px 0;
+ color:white;
+ font-size: 20px;
+  font-weight: 600;
+}
+
+.contact-text p{
+    color: white;
+    font-size: 20px;
+    line-height: 30px;
+    margin-bottom: 2rem;
+}
+
+.contact-list{
+  margin-bottom: 3rem;
+}
+
+.contact-list li{
+  margin-bottom: 10px;
+  display: block;
+}
+
+.contact-list i{
+  display: inline-block;
+  color: #0ef;
+  font-size: 20px;
+  font-weight: 600;
+  transition: all .40s ease;
+}
+.contact-list li a:hover{
+  transform: scale(1.01) translateY(-5px);
+  color: #0ef;
+}
+
+.contact-icons i{
+display: inline-block;
+justify-content: center;
+align-items: center;
+font-size: 30px;
+color: #0ef;
+text-decoration: none;
+margin: 10px 15px 30px 0px;
+transition: 0.5s ease;
+/* opacity: 0; */
+animation: slideleft 1s ease forwards;
+animation-delay: calc(.2s*var(--1)); 
+}
+
+.contact-icons i:hover{
+  background-color: #e8e7f1;
+  color: rgb(23, 23, 17);
+  box-shadow: 0 0 20px #0ef;
+}
+
+.contact-form form{
+  position: relative;
+
+}
+
+.contact-form form input,form textarea{
+  border: none;
+  outline: none;
+  width: 100%;
+  padding: 20px;
+  background: #555557;
+color: #000;
+font-size: 1rem;
+font-weight: 600;
+margin-bottom: .5rem;
+border-radius: 0.5rem;
+}
+.contact-form textarea{
+  resize: none;
+  height: 220px;
+}
+
+.contact-form form .send{
+    display: inline-block;
+  padding: 12px 28px;
+  background:#0ef;
+  border-radius: 40px;
+  letter-spacing: 1px;
+  text-decoration: none;
+font-weight: 600;
+  cursor: default;
+ box-shadow: 0 0 2px cyan,
+  0 0 5px cyan, 0 0 5px cyan, 0 0 6px cyan, 0 0 10px cyan;
+}
+
+.contact-form form .send:hover{
+  background-color: #0b2a40;
+  color: rgb(226, 230, 9);
+}
+
+
+.resume{
+  text-decoration: none;
+  font-size: large;
+  background-color: rgb(10, 194, 227);
+  border-radius: 20px;
+  padding: 10px;
+  color: antiquewhite;
+}
+
+.resume:hover{
+    transform: scale(1.1);
+  background-color: rgb(24, 25, 10);
+   box-shadow: 0 0 5px cyan,
+  0 0 25px cyan, 0 0 50px cyan, 0 0 100px cyan, 0 0 20px cyan;
+
+}
+
+/* == SCROLL REVEAL == */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1s;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== LIGHTBOX ===== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 80%;
+}
+
+@media(max-width: 768px) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+}
